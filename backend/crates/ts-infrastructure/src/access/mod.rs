@@ -1,12 +1,14 @@
 //! Owner access: password, session, CSRF and rate limits.
 
 mod controller;
+pub mod guard;
 pub mod password;
 pub mod session;
 
 use std::sync::Arc;
 
 use axum::Router;
+use axum::middleware::from_fn;
 use sqlx::SqlitePool;
 use tower_sessions::cookie::Key;
 
@@ -47,8 +49,11 @@ pub fn router(settings: AccessSettings, pool: SqlitePool, protected: Router) -> 
     let state = AccessState {
         password_hash: Arc::new(settings.password_hash),
     };
-    controller::public_routes(state)
-        .merge(controller::guarded_routes())
+    let guarded = controller::guarded_routes()
         .merge(protected)
+        .route_layer(from_fn(guard::require_csrf))
+        .route_layer(from_fn(guard::require_session));
+    controller::public_routes(state)
+        .merge(guarded)
         .layer(session::layer(pool, settings.session_key))
 }
