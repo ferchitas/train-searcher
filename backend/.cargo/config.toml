@@ -1,0 +1,3 @@
+[alias]
+# main.rs is the composition root (wiring only); excluded like *Application in JaCoCo.
+cov = "llvm-cov --workspace --fail-under-lines 85 --ignore-filename-regex main\\.rs$"
