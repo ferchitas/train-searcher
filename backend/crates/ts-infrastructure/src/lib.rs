@@ -3,4 +3,5 @@
 //! The only layer allowed to use frameworks: inbound HTTP adapters, outbound
 //! adapters (providers, SQLite), configuration, tracing and security.
 
+pub mod search;
 pub mod shared;
