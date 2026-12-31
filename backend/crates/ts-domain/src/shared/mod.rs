@@ -3,6 +3,8 @@
 
 pub mod error;
 pub mod future;
+pub mod money;
 
 pub use error::DomainError;
 pub use future::BoxFuture;
+pub use money::Money;
