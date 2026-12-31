@@ -234,14 +234,18 @@ components:
           items: { type: string, minLength: 1 }
         available: { type: boolean }
     PurchaseMethod:
-      type: object
-      additionalProperties: false
-      required: [kind]
-      properties:
-        kind: { type: string, enum: [DIRECT, ABONO] }
-        operator:
-          description: Presente si kind = DIRECT
-          $ref: '#/components/schemas/Operator'
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [kind, operator]
+          properties:
+            kind: { type: string, const: DIRECT }
+            operator: { $ref: '#/components/schemas/Operator' }
+        - type: object
+          additionalProperties: false
+          required: [kind]
+          properties:
+            kind: { type: string, const: ABONO }
     Candidate:
       type: object
       additionalProperties: false
@@ -253,8 +257,8 @@ components:
         originStation: { type: string }
         destinationStation: { type: string }
         date: { type: string, format: date }
-        departure: { type: string, pattern: '^[0-2][0-9]:[0-5][0-9]$', description: Hora local Europe/Madrid }
-        arrival: { type: string, pattern: '^[0-2][0-9]:[0-5][0-9]$' }
+        departure: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$', description: Hora local Europe/Madrid }
+        arrival: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
         arrivalDayOffset: { type: integer, minimum: 0, maximum: 1 }
         durationMinutes: { type: integer, minimum: 1 }
         directPrice: { $ref: '#/components/schemas/Money' }

@@ -153,9 +153,9 @@ Como viajero, si un operador no responde o falla, quiero ver los resultados de l
 
 **Acceso y seguridad**
 
-- **FR-023**: Toda la aplicación (web y API, salvo la pantalla de acceso) MUST requerir autenticación con una contraseña única de propietario; la contraseña MUST guardarse solo como hash robusto (p. ej. Argon2) y definirse fuera del repositorio (variable de entorno o asistente de primer arranque).
+- **FR-023**: Toda la aplicación (web y API, salvo la pantalla de acceso) MUST requerir autenticación con una contraseña única de propietario; la contraseña MUST guardarse solo como hash robusto (Argon2) y definirse fuera del repositorio mediante variable de entorno (sin asistente de primer arranque).
 - **FR-024**: Tras autenticarse, la sesión MUST mantenerse con una cookie `HttpOnly`, `Secure` y `SameSite=Strict`, con caducidad por inactividad (por defecto 7 días) y opción de cerrar sesión; las operaciones que modifican datos MUST estar protegidas frente a CSRF.
-- **FR-025**: El sistema MUST limitar los intentos de acceso fallidos (p. ej. 5 por minuto por IP, con bloqueo temporal) y el número de búsquedas por minuto, respondiendo con un error claro al superarse.
+- **FR-025**: El sistema MUST limitar los intentos de acceso fallidos a 5 por minuto por IP (al superarse, bloqueo de 15 minutos) y las búsquedas a 10 por minuto por sesión, respondiendo con un error claro al superarse.
 - **FR-026**: El sistema MUST servirse por HTTPS (certificado configurable) y aplicar cabeceras de seguridad (CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'`); CORS MUST limitarse al origen de la propia web.
 - **FR-027**: El backend MUST validar todas las entradas (fechas, ciudades, configuración del abono) y MUST NOT incluir en logs ni en respuestas de error contraseñas, cookies de sesión, secretos ni trazas internas.
 - **FR-028**: Por defecto, el sistema MUST escuchar solo en la red local; exponerlo fuera (p. ej. vía VPN) MUST requerir una configuración explícita.
@@ -189,6 +189,6 @@ Como viajero, si un operador no responde o falla, quiero ver los resultados de l
 - Solo trenes directos de Renfe (tipos de alta velocidad y larga distancia vendidos en su web), Ouigo e Iryo.
 - El abono vale para cualquier tren cubierto con plazas a la venta; no se modela un cupo específico de plazas de abono.
 - Billetes restantes y caducidad del abono, ahorro visible, estancia mínima, enlace de compra preseleccionado, favoritos, franjas personalizadas y alertas de precio quedan fuera de esta feature (mejoras posteriores).
-- La resolución de ciudades y estaciones la aporta la feature 002-station-catalog; la integración real con cada operador, las features 003, 004 y 005. Esta feature se valida con datos de prueba de los operadores.
+- La resolución de ciudades y estaciones la aporta la feature 002-station-catalog; la integración real con cada operador, las features 003, 004 y 005. Esta feature se valida con datos de prueba de los operadores y usa un listado semilla de ciudades (sin estaciones) que 002 sustituirá.
 - La compra no se realiza en la aplicación.
 - Interfaz en español, navegadores modernos de escritorio y móvil.

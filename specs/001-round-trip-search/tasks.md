@@ -51,7 +51,7 @@ description: "Task list for 001-round-trip-search"
 
 - [ ] T010 [P] Test y luego implementación de `Money` en `backend/crates/ts-domain/src/shared/money.rs` (data-model.md `Money.cents`): rechaza negativos; suma y comparación; formato `"31,00 €"`.
 - [ ] T011 [P] Test y luego implementación de `ServiceDate` en `backend/crates/ts-domain/src/shared/service_date.rs` (data-model.md `ServiceDate.year/month/day`): fechas inválidas, bisiestos, `Ord`, parseo `YYYY-MM-DD`.
-- [ ] T012 [P] Test y luego implementación de `ClockTime` y `Minutes` en `backend/crates/ts-domain/src/shared/clock_time.rs` (data-model.md `ClockTime.minutes`, `Minutes`): rango 0..=1439, parseo `HH:MM`, diferencia en minutos.
+- [ ] T012 [P] Test y luego implementación de `ClockTime` y `Minutes` en `backend/crates/ts-domain/src/shared/clock_time.rs` (data-model.md `ClockTime.minutes`, `Minutes`): rango 0..=1439, parseo `HH:MM`, diferencia en minutos. Igual para `Timestamp` en `backend/crates/ts-domain/src/shared/timestamp.rs` (data-model.md `Timestamp.epoch_seconds`): rechaza negativos, `Ord`, formato RFC 3339.
 - [ ] T013 [P] Test y luego implementación de `Operator`, `TrainType`, `CityId` y `OwnerId` en `backend/crates/ts-domain/src/shared/identifiers.rs` (data-model.md `Operator`, `TrainType`, `CityId`, `OwnerId`): `Operator::from` desconocido → `DOM_SHARED_001`; normalización de `TrainType`; patrón de `CityId`; `OwnerId > 0`.
 - [ ] T014 [P] Definir `DomainError` (código y mensaje, sin HTTP) y el alias `BoxFuture` en `backend/crates/ts-domain/src/shared/{error.rs,future.rs}` (data-model.md "Mapa de errores").
 
@@ -121,7 +121,9 @@ description: "Task list for 001-round-trip-search"
   - la vuelta el mismo día respeta la llegada de la ida (FR-017);
   - `OutboundOnly`/`ReturnOnly` solo calculan su tramo (FR-001a);
   - el total es la suma de los tramos;
-  - deduplicación.
+  - deduplicación;
+  - `not_before` se calcula en el handler con `Clock` (hora actual si la fecha es hoy; máximo con la llegada de la ida en mismo día) y se pasa a `LegPlanner`;
+  - si la ida recomendada llega al día siguiente, la vuelta del mismo día queda en `NoTrains`.
 - [ ] T039 [P] [US1] Tests de `GetAbonoSettingsHandler` y `UpdateAbonoSettingsHandler` en `backend/crates/ts-application/src/abono/{query,command}/`.
 - [ ] T040 [P] [US1] Test de integración del repositorio SQLite de abono en `backend/crates/ts-infrastructure/tests/abono_sqlite.rs`: sin fila devuelve los valores por defecto; guardar y leer; persiste tras reabrir la base de datos (US1-8).
 - [ ] T041 [P] [US1] Test de integración de `FixtureTrainProvider` en `backend/crates/ts-infrastructure/tests/fixture_provider.rs`: lee `backend/fixtures/trains/{operator}/{scenario}.json`; un escenario inexistente devuelve una lista vacía.
@@ -129,13 +131,13 @@ description: "Task list for 001-round-trip-search"
 
 ### Implementation for User Story 1
 
-- [ ] T043 [P] [US1] Implementar `Route` y `TripType` hasta que T032 pase, en `backend/crates/ts-domain/src/search/valueobject/route.rs`.
-- [ ] T044 [P] [US1] Implementar `TripRequest` hasta que T033 pase, en `backend/crates/ts-domain/src/search/valueobject/trip_request.rs`.
-- [ ] T045 [P] [US1] Implementar `DepartureWindow`, `PreferredBand`, `TimePreferences` y `LegKind` hasta que T034 pase, en `backend/crates/ts-domain/src/search/valueobject/time_preferences.rs`.
-- [ ] T046 [P] [US1] Implementar `AbonoSettings` y `AbonoPolicy` hasta que T035 pase, en `backend/crates/ts-domain/src/abono/model/abono_settings.rs`, y los puertos `LoadAbonoSettings` y `SaveAbonoSettings` en `backend/crates/ts-domain/src/abono/port/out/`.
-- [ ] T047 [P] [US1] Implementar `TrainOffer`, `Candidate`, `PurchaseMethod`, `LegResult`, `TripPlan` y `Warning` en `backend/crates/ts-domain/src/search/model/` (data-model.md `Candidate.*`, `LegResult.*`, `TripPlan.*`), y los puertos `TrainProvider` y `CityCatalog` en `backend/crates/ts-domain/src/search/port/out/` (data-model.md "Puertos de salida").
-- [ ] T048 [US1] Implementar la recomendación de `LegPlanner` hasta que T037 pase, en `backend/crates/ts-domain/src/search/service/leg_planner.rs` (data-model.md "Servicio de dominio `LegPlanner`", pasos 1, 3, 4 y 5).
-- [ ] T049 [US1] Implementar `PlanTripQuery` y `PlanTripHandler` (proveedores en paralelo con `futures::join_all`) hasta que T038 pase, en `backend/crates/ts-application/src/search/query/plan_trip.rs`.
+- [ ] T043 [P] [US1] Implementar `Route` y `TripType` hasta que T032 pase, en `backend/crates/ts-domain/src/search/valueobject/route.rs` (data-model.md `Route.origin`, `Route.destination`, `TripType`).
+- [ ] T044 [P] [US1] Implementar `TripRequest` hasta que T033 pase, en `backend/crates/ts-domain/src/search/valueobject/trip_request.rs` (data-model.md `TripRequest.route`, `TripRequest.trip_type`, `TripRequest.outbound_date`, `TripRequest.return_date`, `TripRequest.use_abono`, tabla "Validación de `TripRequest`").
+- [ ] T045 [P] [US1] Implementar `DepartureWindow`, `PreferredBand`, `TimePreferences` y `LegKind` hasta que T034 pase, en `backend/crates/ts-domain/src/search/valueobject/time_preferences.rs` (data-model.md `DepartureWindow.from/to`, `PreferredBand.from/to`, `TimePreferences.outbound/return_window/return_band/max_out_of_window`, `LegKind`).
+- [ ] T046 [P] [US1] Implementar `AbonoSettings` y `AbonoPolicy` hasta que T035 pase, en `backend/crates/ts-domain/src/abono/model/abono_settings.rs` (data-model.md `AbonoSettings.*`, `AbonoPolicy`), y los puertos `LoadAbonoSettings` y `SaveAbonoSettings` en `backend/crates/ts-domain/src/abono/port/out/`.
+- [ ] T047 [P] [US1] Implementar `TrainOffer`, `Candidate`, `PurchaseMethod`, `LegResult`, `TripPlan` y `Warning` en `backend/crates/ts-domain/src/search/model/` (data-model.md `TrainOffer.*`, `Candidate.*`, `PurchaseMethod`, `LegResult.*`, `TripPlan.*`, `Warning`), y los puertos `TrainProvider`, `CityCatalog` y `FetchedOffers` en `backend/crates/ts-domain/src/search/port/out/` (data-model.md "Puertos de salida", `FetchedOffers.offers`, `FetchedOffers.fetched_at`).
+- [ ] T048 [US1] Implementar la recomendación de `LegPlanner` hasta que T037 pase, en `backend/crates/ts-domain/src/search/service/leg_planner.rs` (data-model.md "Servicio de dominio `LegPlanner`", pasos 1, 3, 4 y 5; `Candidate.abono_covered`, `Candidate.effective_price`, `Candidate.purchase`, `LegResult.recommendation`).
+- [ ] T049 [US1] Implementar `PlanTripQuery` y `PlanTripHandler` (proveedores en paralelo con `futures::join_all`; cálculo de `not_before` con el puerto `Clock`) hasta que T038 pase, en `backend/crates/ts-application/src/search/query/plan_trip.rs` (data-model.md "Orquestación").
 - [ ] T050 [P] [US1] Implementar `GetAbonoSettingsQuery`, `UpdateAbonoSettingsCommand`, sus handlers y `ListCitiesQuery` con su handler hasta que T039 pase, en `backend/crates/ts-application/src/{abono,search}/`.
 - [ ] T051 [P] [US1] Crear la migración `backend/migrations/0003_abono_settings.sql` y el adaptador SQLite en `backend/crates/ts-infrastructure/src/abono/adapter/out/sqlite.rs` hasta que T040 pase (data-model.md `AbonoSettings.*`). El adaptador registra con `tracing` la petición, el éxito y el fallo de cada operación (Principio VIII); un test captura la salida y comprueba los tres eventos.
 - [ ] T052 [P] [US1] Implementar `FixtureTrainProvider` en `backend/crates/ts-infrastructure/src/search/adapter/out/fixture_provider.rs` y el adaptador en memoria `InMemoryCityCatalog`, con las 8 ciudades semilla, en `backend/crates/ts-infrastructure/src/search/adapter/out/city_catalog.rs` (R8, R9). Hasta que T041 pase. Ambos adaptadores registran con `tracing` la petición (operador, ruta, fecha), el éxito (nº de ofertas, duración) y el fallo (código `OUT_*`) (Principio VIII); un test captura la salida y comprueba los tres eventos.
@@ -195,12 +197,12 @@ description: "Task list for 001-round-trip-search"
   - vuelta con trenes a las 13:00 y a las 19:30;
   - hay trenes en franja → ninguno fuera de franja;
   - sin ofertas → `NoTrains`;
-  - fecha de hoy → se excluyen los trenes ya salidos.
+  - con `not_before` informado → se excluyen los trenes que salen antes.
 - [ ] T066 [P] [US3] Test de `PlanTripHandler` que comprueba que se emiten los avisos `OutOfWindow(leg)` y `NoTrains(leg)` (data-model.md `TripPlan.warnings`), en `backend/crates/ts-application/src/search/query/plan_trip.rs`.
 
 ### Implementation for User Story 3
 
-- [ ] T067 [US3] Implementar el paso 2 de `LegPlanner` (filtro por franja y fallback) y el descarte de trenes ya salidos mediante `Clock` hasta que T065 pase, en `backend/crates/ts-domain/src/search/service/leg_planner.rs`.
+- [ ] T067 [US3] Implementar el paso 2 de `LegPlanner` (filtro por franja y fallback) y el descarte de trenes con `departure < not_before` (valor que calcula el handler; `LegPlanner` no usa el puerto `Clock`) hasta que T065 pase, en `backend/crates/ts-domain/src/search/service/leg_planner.rs` (data-model.md `TimePreferences.max_out_of_window`, `LegResult.status`).
 - [ ] T068 [US3] Emitir los avisos de tramo en `PlanTripHandler` hasta que T066 pase, en `backend/crates/ts-application/src/search/query/plan_trip.rs`.
 - [ ] T069 [P] [US3] Crear los fixtures `backend/fixtures/trains/*/madrid-valencia-out-of-window.json` y `.../madrid-valencia-no-trains.json`.
 - [ ] T070 [US3] Test y luego implementación del banner de aviso por tramo ("Fuera de tu horario" / "No hay trenes") y la marca en cada candidato en `frontend/src/app/features/search/warnings/`.

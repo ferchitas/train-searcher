@@ -40,7 +40,7 @@ Ningún código de producción sin test fallido previo. Commits: `test:` → `fe
 - Dinero con tipo decimal/entero en céntimos, nunca `f64`. Horas con zona `Europe/Madrid`.
 
 ### VI. Favoritos y persistencia
-- Los pares origen/destino favoritos se guardan en SQLite desde el inicio.
+- Los pares origen/destino favoritos, cuando se implementen, se guardan en SQLite (nunca en almacenamiento del navegador).
 - El modelo se diseña para crecer hacia usuarios y cuentas: favoritos referencian un `owner_id` (usuario único por defecto hoy) para no migrar el esquema después.
 - Acceso a datos solo tras puertos de salida. Esquema versionado con migraciones (`sqlx migrate`), nunca editadas una vez aplicadas.
 
@@ -76,4 +76,4 @@ YAGNI. Sin abstracciones ni dependencias sin necesidad demostrada. Cada compleji
 
 Esta constitución prevalece sobre cualquier otra práctica del repositorio. Las enmiendas requieren documentar el motivo y el impacto, y actualizar plantillas dependientes. Cambios de versión: MAJOR por eliminar o redefinir principios, MINOR por añadir o ampliar, PATCH por aclaraciones. Todo plan y toda revisión verifican el cumplimiento.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
+**Version**: 1.2.1 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31

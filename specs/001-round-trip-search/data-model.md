@@ -10,8 +10,9 @@ Dominio en Rust puro (`ts-domain`). Todos los value objects (VO) son inmutables 
 | `ServiceDate` | `year, month, day` | Fecha de calendario válida (bisiestos incluidos). `Ord`. |
 | `ClockTime` | `minutes: u16` | 0..=1439. Hora local de `Europe/Madrid`. `Ord`. |
 | `Minutes` | `u32` | Duración. |
+| `Timestamp` | `epoch_seconds: i64` | ≥ 0. Instante UTC. `Ord`. Se serializa como RFC 3339. |
 | `Operator` | `Renfe \| Ouigo \| Iryo` | `from(&str)` → `DOM_SHARED_001` si es desconocido. |
-| `TrainType` | `String` normalizado (mayúsculas, sin tildes) | No vacío. Ejemplos: `AVE`, `AVLO`, `ALVIA`, `EUROMED`, `INTERCITY`, `OUIGO`, `IRYO`. |
+| `TrainType` | `String` normalizado (mayúsculas, sin tildes) | No vacío. Ejemplos: `AVE`, `AVLO`, `ALVIA`, `EUROMED`, `INTERCITY`, `OUIGO`, `IRYO`. El dominio usa la forma normalizada; la UI muestra el nombre comercial (p. ej. "Avlo"). |
 | `CityId` | `String` slug | No vacío, `[a-z0-9-]+`. |
 | `OwnerId` | `i64` | > 0. Valor por defecto: `1`. |
 | `BoxFuture<'a, T>` | alias | `Pin<Box<dyn Future<Output = T> + Send + 'a>>`. |
@@ -94,7 +95,7 @@ Identidad: `(operator, train_number, date, departure)`. Sirve para deduplicar of
 | `return_leg` | `Option<LegResult>` | |
 | `total` | `Option<Money>` | Suma de los `effective_price` recomendados de los tramos pedidos. |
 | `warnings` | `Vec<Warning>` | |
-| `data_fetched_at` | `Vec<(Operator, Timestamp)>` | Antigüedad de los datos por operador. `Timestamp` es un VO con segundos epoch. |
+| `data_fetched_at` | `Vec<(Operator, Timestamp)>` | Antigüedad de los datos por operador (`Timestamp` del shared kernel). |
 
 `Warning` puede ser:
 - `OutOfWindow(LegKind)`;
@@ -110,7 +111,7 @@ Entrada:
 - `LegKind`;
 - `TimePreferences`;
 - `AbonoPolicy` (VO derivado de `AbonoSettings` y `use_abono`);
-- `not_before: Option<ClockTime>`, que se usa para FR-017 y para la hora actual si la fecha es hoy.
+- `not_before: Option<ClockTime>`, que se usa para FR-017 y para la hora actual si la fecha es hoy. `LegPlanner` no consulta ningún puerto: el handler calcula `not_before` (ver "Orquestación").
 
 Pasos:
 1. Descartar las ofertas con `departure < not_before`.
@@ -133,8 +134,11 @@ Pasos:
 2. Cargar `AbonoSettings`.
 3. Consultar los proveedores en paralelo, por cada tramo pedido. La vuelta usa `route.reversed()`.
 4. Juntar las ofertas y deduplicar.
-5. Planificar la ida.
-6. Si es `RoundTrip` en el mismo día y hay recomendación de ida, `not_before` de la vuelta es la llegada de esa ida (FR-017).
+5. Planificar la ida con `not_before = Clock::now_time()` si `outbound_date == Clock::today()`; si no, `None`.
+6. Calcular `not_before` de la vuelta como el máximo de:
+   - `Clock::now_time()` si `return_date == Clock::today()`;
+   - la llegada de la ida recomendada, si es `RoundTrip` en el mismo día (FR-017).
+   Si la ida recomendada llega al día siguiente (`arrival_day_offset = 1`) y la vuelta es el mismo día, no hay vuelta posible: el tramo queda en `NoTrains`.
 7. Planificar la vuelta.
 8. Añadir los avisos y calcular el total.
 
@@ -146,7 +150,7 @@ Pasos:
 | `CityCatalog` | `list() -> BoxFuture<Result<Vec<City>, CatalogError>>`; `exists(&CityId) -> BoxFuture<Result<bool, CatalogError>>` |
 | `Clock` | `today() -> ServiceDate`; `now_time() -> ClockTime`; `now() -> Timestamp` |
 
-- `FetchedOffers` contiene `offers: Vec<TrainOffer>` y `fetched_at: Timestamp`.
+- `FetchedOffers` (campos `FetchedOffers.offers: Vec<TrainOffer>` y `FetchedOffers.fetched_at: Timestamp`) es el resultado de una consulta a un proveedor.
 - `ProviderError` puede ser `Timeout`, `Unavailable`, `UnrecognizedFormat` o `RateLimited`.
 - Si el operador no cubre la ruta o la fecha, el proveedor devuelve `Ok` con una lista vacía; no es un error.
 
