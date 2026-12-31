@@ -210,6 +210,8 @@ tower_sessions   -- creada por tower-sessions-sqlx-store
 
 | Código | Capa | HTTP |
 |---|---|---|
+| `DOM_SHARED_001` | Operador desconocido | 400 |
+| `DOM_SHARED_002`–`DOM_SHARED_008` | VO del shared kernel inválido (dinero, fecha, hora, instante, tipo de tren, ciudad, propietario) | 400 |
 | `DOM_SEARCH_001` | Origen igual a destino | 400 |
 | `DOM_SEARCH_002` | Fecha pasada | 400 |
 | `DOM_SEARCH_003` | Vuelta anterior a la ida | 400 |
