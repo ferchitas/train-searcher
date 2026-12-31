@@ -32,3 +32,10 @@
 - All meaningful changes require team consensus
 - Document architectural decisions here
 - Keep history focused on work, decisions focused on direction
+
+## 2026-12-31 — Plan 001 y constitución v1.2.0
+
+- Plan de `specs/001-round-trip-search` aprobado para tareas: 4 crates (`ts-domain`, `ts-application`, `ts-infrastructure`, `ts-server`), un único binario que sirve la API y la web por HTTPS en la red local, proveedores fixture en 001 (los reales en 003–005), y sesión + CSRF + límites + cabeceras de seguridad.
+- Constitución v1.2.0 (MINOR):
+  - Principio V: selección por precio efectivo, con el abono como última opción y desempate por la mejor hora de cada tramo; la vuelta prefiere la banda 16:00–17:00.
+  - Principio IV: los tests unitarios del frontend usan el runner por defecto del Angular CLI (Vitest).

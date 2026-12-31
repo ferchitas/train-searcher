@@ -31,12 +31,12 @@ Ningún código de producción sin test fallido previo. Commits: `test:` → `fe
 - Mínimo 85 % de líneas y ramas por módulo (medido con `cargo llvm-cov`). El CI falla si no se alcanza; no se baja el umbral global, se excluye con justificación explícita.
 - Unit (dominio, handlers, mapeadores, validadores), integración (adaptadores contra fixtures HTML/JSON grabadas y SQLite en memoria o temporal), componente (API HTTP con `axum` + `tower::ServiceExt`), contrato (formato de cada operador mediante fixtures versionadas) y E2E del frontend.
 - Los tests de adaptadores NUNCA llaman a los operadores reales; usan fixtures o mocks HTTP (`wiremock`). Los smoke tests reales son manuales y opcionales.
-- Frontend Angular: pruebas unitarias con Jasmine/Karma o Jest, y E2E con Playwright.
+- Frontend Angular: pruebas unitarias con el runner por defecto del Angular CLI (Vitest; Jasmine/Karma o Jest también aceptados), y E2E con Playwright.
 
 ### V. Reglas de negocio en el dominio, configurables
-- Preferencias por defecto: la ida sale como muy tarde a las 09:00 y se prioriza la salida más temprana; la vuelta sale entre las 14:00 y las 18:00.
-- Son valores por defecto configurables (`TimePreferences`), nunca constantes dispersas.
-- Selección: entre los trayectos que cumplen el filtro, gana el de menor precio; el desempate es la salida más temprana. La combinación ida+vuelta más barata se calcula en el dominio, no en el frontend.
+- Preferencias por defecto: la ida sale como muy tarde a las 09:00 y se prioriza la salida más temprana; la vuelta sale entre las 14:00 y las 18:00 y se prioriza la más cercana a la banda 16:00–17:00.
+- Son valores por defecto configurables (`TimePreferences`, `AbonoSettings`), nunca constantes dispersas.
+- Selección por tramo (ida y vuelta se optimizan de forma independiente): gana el menor **precio efectivo**. El abono de Renfe es la última opción: solo se usa si todas las compras directas en franja son más caras que su precio por trayecto. Desempate por mejor hora del tramo. La selección se calcula en el dominio, no en el frontend.
 - Dinero con tipo decimal/entero en céntimos, nunca `f64`. Horas con zona `Europe/Madrid`.
 
 ### VI. Favoritos y persistencia
@@ -76,4 +76,4 @@ YAGNI. Sin abstracciones ni dependencias sin necesidad demostrada. Cada compleji
 
 Esta constitución prevalece sobre cualquier otra práctica del repositorio. Las enmiendas requieren documentar el motivo y el impacto, y actualizar plantillas dependientes. Cambios de versión: MAJOR por eliminar o redefinir principios, MINOR por añadir o ampliar, PATCH por aclaraciones. Todo plan y toda revisión verifican el cumplimiento.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
+**Version**: 1.2.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
