@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/ts-domain",
+    "crates/ts-application",
+    "crates/ts-infrastructure",
+    "crates/ts-server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "UNLICENSED"
+publish = false
+
+# Layer dependency rule (constitution, principle I), added to each crate when first used:
+#   ts-application    -> ts-domain
+#   ts-infrastructure -> ts-application, ts-domain
+#   ts-server         -> all three
+[workspace.dependencies]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
