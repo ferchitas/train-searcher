@@ -3,6 +3,7 @@
 mod controller;
 pub mod guard;
 pub mod password;
+pub mod rate_limit;
 pub mod session;
 
 use std::sync::Arc;
@@ -53,7 +54,7 @@ pub fn router(settings: AccessSettings, pool: SqlitePool, protected: Router) -> 
         .merge(protected)
         .route_layer(from_fn(guard::require_csrf))
         .route_layer(from_fn(guard::require_session));
-    controller::public_routes(state)
+    controller::public_routes(state, Arc::new(rate_limit::LoginThrottle::default()))
         .merge(guarded)
         .layer(session::layer(pool, settings.session_key))
 }

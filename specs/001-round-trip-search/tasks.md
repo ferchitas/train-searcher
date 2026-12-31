@@ -76,7 +76,7 @@ description: "Task list for 001-round-trip-search"
   - ruta protegida sin cookie → `401` `IN_ACCESS_002`.
 - [X] T024 Implementar las sesiones (`tower-sessions` con store SQLite, caducidad por inactividad de 7 días y rotación del id al hacer login) y el controlador de `/v1/sessions` en `backend/crates/ts-infrastructure/src/access/{session.rs,controller.rs}` hasta que T023 pase (FR-023, FR-024).
 - [X] T025 Implementar el middleware de autenticación y el de CSRF (`X-CSRF-Token` en toda petición no-GET salvo el login) en `backend/crates/ts-infrastructure/src/access/guard.rs` (FR-024).
-- [ ] T026 Test y luego implementación de los límites con `tower_governor` en `backend/crates/ts-infrastructure/src/access/rate_limit.rs` (R5, SC-006): login, 5 fallos por minuto por IP → `429` con `Retry-After` y bloqueo de 15 min; búsquedas, 10 por minuto por sesión.
+- [X] T026 Test y luego implementación de los límites con `tower_governor` en `backend/crates/ts-infrastructure/src/access/rate_limit.rs` (R5, SC-006): login, 5 fallos por minuto por IP → `429` con `Retry-After` y bloqueo de 15 min; búsquedas, 10 por minuto por sesión.
 - [ ] T027 Crear el composition root en `backend/crates/ts-server/src/main.rs`:
   - CLI con los subcomandos `serve` y `hash-password`;
   - TLS con `axum-server` y `rustls`, usando `TS_TLS_CERT`/`TS_TLS_KEY`;

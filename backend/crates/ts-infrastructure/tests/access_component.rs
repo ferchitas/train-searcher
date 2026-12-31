@@ -3,17 +3,19 @@
 
 mod support;
 
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
 
 use axum::Router;
 use axum::body::Body;
 use axum::http::{Method, Request, StatusCode, header};
+use axum::middleware::from_fn_with_state;
 use axum::response::Response;
 use axum::routing::get;
 use http_body_util::BodyExt;
 use serde_json::{Value, json};
 use tower::ServiceExt;
 use ts_infrastructure::access::password::hash_password;
+use ts_infrastructure::access::rate_limit::{SEARCH_MAX, WindowLimiter, search_limit};
 use ts_infrastructure::access::{AccessSettings, router};
 use ts_infrastructure::shared::config::Secret;
 use ts_infrastructure::shared::db;
@@ -35,10 +37,16 @@ async fn app() -> Router {
         &Secret::new((0..64).collect()),
     )
     .unwrap();
-    let protected = Router::new().route(
-        "/v1/ping",
-        get(|| async { "pong" }).post(|| async { "posted" }),
-    );
+    let limiter = Arc::new(WindowLimiter::searches());
+    let protected = Router::new()
+        .route(
+            "/v1/ping",
+            get(|| async { "pong" }).post(|| async { "posted" }),
+        )
+        .route(
+            "/v1/limited",
+            get(|| async { "ok" }).route_layer(from_fn_with_state(limiter, search_limit)),
+        );
     router(settings, pool, protected)
 }
 
@@ -383,4 +391,59 @@ async fn protected_writes_require_the_csrf_token() {
 
     assert_error(without, StatusCode::FORBIDDEN, "IN_ACCESS_003").await;
     assert_eq!(with.status(), StatusCode::OK);
+}
+
+#[tokio::test]
+async fn repeated_failed_logins_block_the_client() {
+    let app = app().await;
+    let wrong = || {
+        request(
+            Method::POST,
+            "/v1/sessions",
+            None,
+            None,
+            Some(json!({"password": "nope"})),
+        )
+    };
+    for _ in 0..5 {
+        assert_eq!(send(&app, wrong()).await.status(), StatusCode::UNAUTHORIZED);
+    }
+
+    let response = send(
+        &app,
+        request(
+            Method::POST,
+            "/v1/sessions",
+            None,
+            None,
+            Some(json!({"password": PASSWORD})),
+        ),
+    )
+    .await;
+
+    assert_eq!(response.headers()[header::RETRY_AFTER], "900");
+    assert_eq!(set_cookie(&response), None);
+    assert_error(response, StatusCode::TOO_MANY_REQUESTS, "IN_ACCESS_004").await;
+}
+
+#[tokio::test]
+async fn searches_are_limited_per_session() {
+    let app = app().await;
+    let cookie = login(&app, None).await;
+    let limited = || request(Method::GET, "/v1/limited", Some(&cookie), None, None);
+    for _ in 0..SEARCH_MAX {
+        assert_eq!(send(&app, limited()).await.status(), StatusCode::OK);
+    }
+
+    let response = send(&app, limited()).await;
+
+    assert!(response.headers().contains_key(header::RETRY_AFTER));
+    assert_error(response, StatusCode::TOO_MANY_REQUESTS, "IN_ACCESS_004").await;
+    let other = login(&app, None).await;
+    let fresh = send(
+        &app,
+        request(Method::GET, "/v1/limited", Some(&other), None, None),
+    )
+    .await;
+    assert_eq!(fresh.status(), StatusCode::OK);
 }

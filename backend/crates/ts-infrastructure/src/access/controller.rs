@@ -6,12 +6,14 @@ use axum::Router;
 use axum::extract::rejection::JsonRejection;
 use axum::extract::{Json, State};
 use axum::http::StatusCode;
+use axum::middleware::from_fn_with_state;
 use axum::routing::{get, post};
 use serde::{Deserialize, Serialize};
 use tower_sessions::Session;
 use ts_domain::shared::OwnerId;
 
 use super::password::verify_password;
+use super::rate_limit::{LoginThrottle, login_throttle};
 use super::session::{CSRF_KEY, OWNER_KEY, internal, new_csrf_token, no_session};
 use crate::shared::config::Secret;
 use crate::shared::error_mapping::{ApiError, codes};
@@ -39,10 +41,13 @@ struct SessionInfo {
     csrf_token: String,
 }
 
-/// Routes that need no session: login and current-session lookup.
-pub(crate) fn public_routes(state: AccessState) -> Router {
+/// Routes that need no session: login (throttled per IP) and current-session lookup.
+pub(crate) fn public_routes(state: AccessState, throttle: Arc<LoginThrottle>) -> Router {
     Router::new()
-        .route("/v1/sessions", post(login))
+        .route(
+            "/v1/sessions",
+            post(login).route_layer(from_fn_with_state(throttle, login_throttle)),
+        )
         .route("/v1/sessions/current", get(current))
         .with_state(state)
 }

@@ -41,7 +41,7 @@ Fase 0 del plan. Cada decisión: **Decisión**, **Motivo**, **Alternativas**.
 
 ## R5. Límites de frecuencia
 
-- **Decisión**: `tower_governor`, por IP y por ruta.
+- **Decisión**: limitador propio en memoria con ventana deslizante (`access/rate_limit.rs`). `tower_governor` cuenta todas las peticiones y no puede expresar "N fallos → bloqueo", así que se descarta.
   - Login: 5 intentos fallidos por minuto por IP. Al superarlo, bloqueo de 15 min con respuesta `429` y `Retry-After`.
   - Búsquedas: 10 por minuto por sesión, con `429`.
   - Hacia operadores: un limitador por operador (por defecto 1 petición cada 3 s), implementado como decorador del puerto (R7).
