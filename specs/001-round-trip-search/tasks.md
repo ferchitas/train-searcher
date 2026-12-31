@@ -37,7 +37,7 @@ description: "Task list for 001-round-trip-search"
 - [X] T004 [P] Añadir el script `npm run api:types` en `frontend/package.json`, que genere `frontend/src/app/core/api/schema.d.ts` desde `contracts/openapi.yaml` con `openapi-typescript`, y el script `npm run api:check` que falle si el fichero generado difiere del que está en el repo.
 - [X] T005 [P] Configurar `backend/rustfmt.toml`, `backend/clippy.toml` y `backend/.cargo/config.toml` (alias `cov = "llvm-cov --workspace --fail-under-lines 85"`).
 - [X] T006 [P] Crear `.env.example` en la raíz con las variables de quickstart.md (sin valores secretos) y ampliar `.gitignore` con `.env`, `backend/target/`, `backend/data/`, `frontend/dist/`, `frontend/node_modules/`, `*.pem` y `*.key`.
-- [ ] T007 [P] Crear el workflow `.github/workflows/backend.yml`, con filtro de rutas `backend/**` y `contracts/**`. Pasos: fmt, clippy `-D warnings`, test y `cargo llvm-cov --fail-under-lines 85`.
+- [X] T007 [P] Crear el workflow `.github/workflows/backend.yml`, con filtro de rutas `backend/**` y `contracts/**`. Pasos: fmt, clippy `-D warnings`, test y `cargo llvm-cov --fail-under-lines 85`.
 - [ ] T008 [P] Crear el workflow `.github/workflows/frontend.yml`, con filtro de rutas `frontend/**` y `contracts/**`. Pasos: `npm ci`, `api:check`, lint, test con cobertura y Playwright (este último después del build del backend en modo fixture).
 - [X] T009 [P] Crear el script `backend/scripts/check-coverage-per-module.py`, que lea el JSON de `cargo llvm-cov --json` y falle si algún módulo queda por debajo del 85 % de líneas o de ramas. Añadirlo a `.github/workflows/backend.yml`.
 
