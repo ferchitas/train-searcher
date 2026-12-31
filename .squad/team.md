@@ -34,7 +34,7 @@ Spec Kit es la fuente de verdad de requisitos y planificación. Squad ejecuta; n
 
 - **Constitution (binding):** `.specify/memory/constitution.md`
 - **Features:** `specs/NNN-feature-name/` → `spec.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/`, `tasks.md`
-- **Active feature:** _(ninguna todavía — se fija al ejecutar `/speckit-specify`)_
+- **Active feature:** `specs/001-round-trip-search/` (búsqueda: 001–005 especificadas; mejoras pendientes)
 
 ## Project Context
 

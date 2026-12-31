@@ -58,6 +58,7 @@ YAGNI. Sin abstracciones ni dependencias sin necesidad demostrada. Cada compleji
 
 ## Technology Constraints
 
+- **Repositorio**: monorepo. `backend/` (Rust, cargo workspace), `frontend/` (Angular), `contracts/` (OpenAPI `/v1`, fuente única del contrato), `specs/` (Spec Kit). Las specs son verticales (back + front en la misma feature). CI con filtros por ruta: `backend/**` → cargo, `frontend/**` → Angular, `contracts/**` → ambos.
 - **Backend**: Rust (edición estable más reciente), `axum`, `tokio`, `reqwest`, `sqlx` + SQLite, `serde`, `tracing`, `thiserror`.
 - **Frontend**: Angular (versión estable actual, standalone components, signals), TypeScript en modo estricto.
 - **Contrato API**: OpenAPI versionado (`/v1/...`), recursos en plural, `204` para mutaciones sin cuerpo. El cliente Angular se genera o valida contra el contrato.
@@ -75,4 +76,4 @@ YAGNI. Sin abstracciones ni dependencias sin necesidad demostrada. Cada compleji
 
 Esta constitución prevalece sobre cualquier otra práctica del repositorio. Las enmiendas requieren documentar el motivo y el impacto, y actualizar plantillas dependientes. Cambios de versión: MAJOR por eliminar o redefinir principios, MINOR por añadir o ampliar, PATCH por aclaraciones. Todo plan y toda revisión verifican el cumplimiento.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
+**Version**: 1.1.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31

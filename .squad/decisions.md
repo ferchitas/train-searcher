@@ -17,6 +17,11 @@
 **What:** Cada tarea de `tasks.md` se convierte en una issue con labels `squad` y `squad:{member}`. Ramas `feat/NNN-T###-slug`, Conventional Commits, PR con `Closes #N`. @copilot no forma parte del equipo.
 **Why:** Trazabilidad y visibilidad del trabajo.
 
+### 2026-12-31: Monorepo
+**By:** ferchitas
+**What:** Un único repositorio con `backend/` (Rust), `frontend/` (Angular), `contracts/` (OpenAPI) y `specs/`. CI con filtros por ruta.
+**Why:** Specs verticales, contrato compartido, PRs atómicos back+front, un solo desarrollador.
+
 ### 2026-12-31: Casting Futurama
 **By:** ferchitas
 **What:** Farnsworth (Lead/Architect), Bender (Backend Rust), Amy (Frontend Angular), Hermes (Tester), Leela (Reviewer), Kif (Security).
