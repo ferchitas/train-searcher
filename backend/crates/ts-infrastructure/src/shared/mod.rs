@@ -2,4 +2,5 @@
 
 pub mod config;
 pub mod error_mapping;
+pub mod security_headers;
 pub mod tracing;
