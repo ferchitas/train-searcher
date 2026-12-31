@@ -88,7 +88,7 @@ description: "Task list for 001-round-trip-search"
 
 - [X] T028 [P] Test y luego implementación de `csrfInterceptor` (añade `X-CSRF-Token` en peticiones no-GET) y `authErrorInterceptor` (un `401` redirige a `/login` y guarda el formulario de búsqueda en `sessionStorage`) en `frontend/src/app/core/http/`.
 - [X] T029 [P] Test y luego implementación de `SessionService` (signals: autenticado y token CSRF) y `authGuard` en `frontend/src/app/core/auth/`.
-- [ ] T030 Test y luego implementación de la pantalla de login en `frontend/src/app/features/login/` (contraseña, error genérico, mensaje de "demasiados intentos" ante un `429`) y de las rutas en `frontend/src/app/app.routes.ts`.
+- [X] T030 Test y luego implementación de la pantalla de login en `frontend/src/app/features/login/` (contraseña, error genérico, mensaje de "demasiados intentos" ante un `429`) y de las rutas en `frontend/src/app/app.routes.ts`.
 - [ ] T031 [P] Test y luego implementación de los pipes `money` (céntimos → `"31,00 €"`) y `clockTime` en `frontend/src/app/shared/format/` (FR-021).
 
 **Checkpoint**: el servidor arranca por HTTPS, se puede entrar y salir, y las rutas protegidas responden `401` sin sesión.
