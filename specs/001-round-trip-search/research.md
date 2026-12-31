@@ -99,7 +99,7 @@ Fase 0 del plan. Cada decisión: **Decisión**, **Motivo**, **Alternativas**.
 
 ## R11. Persistencia
 
-- **Decisión**: SQLite con `sqlx` 0.8 y migraciones en `backend/migrations/`. Tablas: `owners`, `abono_settings` y la tabla de sesiones de `tower-sessions`. Se usa `owner_id = 1` por defecto, sembrado por migración. Si no hay fila de abono, se usan los valores por defecto del dominio (31 €; AVE, Avlo, Alvia, Euromed e Intercity; disponible).
+- **Decisión**: SQLite con `sqlx` 0.9 y migraciones en `backend/migrations/`. Tablas: `owners`, `abono_settings` y la tabla de sesiones de `tower-sessions`. Se usa `owner_id = 1` por defecto, sembrado por migración. Si no hay fila de abono, se usan los valores por defecto del dominio (31 €; AVE, Avlo, Alvia, Euromed e Intercity; disponible).
 - **Motivo**: Principio VI y FR-012a.
 
 ## R12. Frontend

@@ -203,7 +203,7 @@ abono_settings(
   updated_at TEXT NOT NULL
 )
 
-tower_sessions   -- creada por tower-sessions-sqlx-store
+tower_sessions   -- migración 0002 (esquema de tower-sessions-sqlx-store)
 ```
 
 ## Mapa de errores

@@ -63,7 +63,7 @@ description: "Task list for 001-round-trip-search"
 - [X] T018 [P] Configurar `tracing` en `backend/crates/ts-infrastructure/src/shared/tracing.rs` con redacción de campos (`password`, `cookie`, `csrf`, `*_secret`). Un test comprueba que no aparecen en la salida capturada (FR-027).
 - [X] T019 [P] Test y luego implementación del middleware de cabeceras de seguridad (CSP, HSTS, `nosniff`, `Referrer-Policy`, `frame-ancestors`) en `backend/crates/ts-infrastructure/src/shared/security_headers.rs` (FR-026, R6).
 - [X] T020 [P] Test y luego implementación del adaptador `SystemClock` (puerto `Clock`, con `jiff` y `Europe/Madrid`) en `backend/crates/ts-infrastructure/src/search/adapter/out/clock.rs` (FR-006). El puerto se declara en `backend/crates/ts-domain/src/search/port/out/clock.rs`.
-- [ ] T021 Crear el pool SQLite y las migraciones `backend/migrations/0001_owners.sql` (con la semilla `id = 1`) y `0002_sessions.sql` en `backend/crates/ts-infrastructure/src/shared/db.rs` (data-model.md "Esquema SQLite"). Test de integración con SQLite temporal.
+- [X] T021 Crear el pool SQLite y las migraciones `backend/migrations/0001_owners.sql` (con la semilla `id = 1`) y `0002_sessions.sql` en `backend/crates/ts-infrastructure/src/shared/db.rs` (data-model.md "Esquema SQLite"). Test de integración con SQLite temporal.
 
 ### Acceso seguro (FR-023–FR-028)
 
