@@ -8,3 +8,14 @@
 .squad/.cache/
 # Squad: SubSquad activation file (local to this machine)
 .squad-workstream
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Build output and local data
+backend/target/
+backend/data/
+frontend/dist/
+frontend/node_modules/

@@ -1,0 +1,13 @@
+# Domain layer: pure Rust, `std` only. Never add external dependencies here (constitution, principle I).
+[package]
+name = "ts-domain"
+description = "Domain model of train-searcher: value objects, entities, domain services and outbound ports."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
