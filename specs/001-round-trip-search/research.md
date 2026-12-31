@@ -41,7 +41,7 @@ Fase 0 del plan. Cada decisión: **Decisión**, **Motivo**, **Alternativas**.
 
 ## R5. Límites de frecuencia
 
-- **Decisión**: `tower_governor`, por IP y por ruta.
+- **Decisión**: limitador propio en memoria con ventana deslizante (`access/rate_limit.rs`). `tower_governor` cuenta todas las peticiones y no puede expresar "N fallos → bloqueo", así que se descarta.
   - Login: 5 intentos fallidos por minuto por IP. Al superarlo, bloqueo de 15 min con respuesta `429` y `Retry-After`.
   - Búsquedas: 10 por minuto por sesión, con `429`.
   - Hacia operadores: un limitador por operador (por defecto 1 petición cada 3 s), implementado como decorador del puerto (R7).
@@ -52,10 +52,11 @@ Fase 0 del plan. Cada decisión: **Decisión**, **Motivo**, **Alternativas**.
 
 - **Decisión**:
   - **Cabeceras**: se añaden con middleware `tower-http` (`SetResponseHeader`):
-    - `Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'`
+    - `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'` (`'unsafe-inline'` solo en estilos: Angular inyecta los estilos de componente en tiempo de ejecución; los scripts siguen limitados a `'self'`)
     - `Strict-Transport-Security: max-age=31536000`
     - `X-Content-Type-Options: nosniff`
     - `Referrer-Policy: no-referrer`
+    - `X-Frame-Options: DENY` (para navegadores sin `frame-ancestors`)
   - **Validación**: los DTO de entrada se deserializan con `serde` (`deny_unknown_fields`) y se convierten a value objects en el mapper de entrada; los errores de conversión producen `400` con código `IN_*`.
   - **Logs**: `tracing` con un filtro de campos sensibles. La contraseña, la cookie, el token CSRF y `TS_*_SECRET` nunca se registran. Los errores `5xx` devuelven un mensaje genérico y el detalle va solo al log.
   - **Red**: escucha por defecto en la IP LAN configurada (`TS_BIND_ADDR`). Escuchar en `0.0.0.0` exige poner explícitamente `TS_ALLOW_PUBLIC_BIND=true` (FR-028).
@@ -98,7 +99,7 @@ Fase 0 del plan. Cada decisión: **Decisión**, **Motivo**, **Alternativas**.
 
 ## R11. Persistencia
 
-- **Decisión**: SQLite con `sqlx` 0.8 y migraciones en `backend/migrations/`. Tablas: `owners`, `abono_settings` y la tabla de sesiones de `tower-sessions`. Se usa `owner_id = 1` por defecto, sembrado por migración. Si no hay fila de abono, se usan los valores por defecto del dominio (31 €; AVE, Avlo, Alvia, Euromed e Intercity; disponible).
+- **Decisión**: SQLite con `sqlx` 0.9 y migraciones en `backend/migrations/`. Tablas: `owners`, `abono_settings` y la tabla de sesiones de `tower-sessions`. Se usa `owner_id = 1` por defecto, sembrado por migración. Si no hay fila de abono, se usan los valores por defecto del dominio (31 €; AVE, Avlo, Alvia, Euromed e Intercity; disponible).
 - **Motivo**: Principio VI y FR-012a.
 
 ## R12. Frontend

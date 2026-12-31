@@ -18,6 +18,9 @@ publish = false
 #   ts-infrastructure -> ts-application, ts-domain
 #   ts-server         -> all three
 [workspace.dependencies]
+ts-domain = { path = "crates/ts-domain" }
+ts-application = { path = "crates/ts-application" }
+ts-infrastructure = { path = "crates/ts-infrastructure" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -25,3 +28,7 @@ missing_docs = "warn"
 
 [workspace.lints.clippy]
 all = { level = "deny", priority = -1 }
+
+# Argon2 is unusably slow unoptimised; keep tests fast.
+[profile.dev.package.argon2]
+opt-level = 3

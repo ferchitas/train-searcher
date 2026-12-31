@@ -203,13 +203,15 @@ abono_settings(
   updated_at TEXT NOT NULL
 )
 
-tower_sessions   -- creada por tower-sessions-sqlx-store
+tower_sessions   -- migración 0002 (esquema de tower-sessions-sqlx-store)
 ```
 
 ## Mapa de errores
 
 | Código | Capa | HTTP |
 |---|---|---|
+| `DOM_SHARED_001` | Operador desconocido | 400 |
+| `DOM_SHARED_002`–`DOM_SHARED_008` | VO del shared kernel inválido (dinero, fecha, hora, instante, tipo de tren, ciudad, propietario) | 400 |
 | `DOM_SEARCH_001` | Origen igual a destino | 400 |
 | `DOM_SEARCH_002` | Fecha pasada | 400 |
 | `DOM_SEARCH_003` | Vuelta anterior a la ida | 400 |
@@ -220,4 +222,6 @@ tower_sessions   -- creada por tower-sessions-sqlx-store
 | `IN_ACCESS_002` | Sin sesión | 401 |
 | `IN_ACCESS_003` | CSRF inválido | 403 |
 | `IN_ACCESS_004` | Demasiadas peticiones | 429 |
+| `IN_ACCESS_005` | Cuerpo de login mal formado | 400 |
 | `OUT_PERSIST_001` | Error de persistencia | 500 (mensaje genérico) |
+| `OUT_INTERNAL_001` | Fallo interno inesperado (p. ej. handler sin registrar) | 500 (mensaje genérico) |

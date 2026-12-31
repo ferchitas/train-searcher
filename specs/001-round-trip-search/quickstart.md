@@ -22,6 +22,7 @@ Guía para validar la feature de extremo a extremo. Las referencias de detalle e
 | `TS_PROVIDERS` | `fixture` | 001 solo usa `fixture`. |
 | `TS_PROVIDER_TIMEOUT_SECS` | `15` | |
 | `TS_CACHE_TTL_SECS` | `600` | |
+| `TS_STATIC_DIR` | `../frontend/dist/train-searcher/browser` | Web compilada (`ng build`); relativa a `backend/`. |
 
 En local se copia `.env.example` a `.env`; `.env` está en `.gitignore`.
 

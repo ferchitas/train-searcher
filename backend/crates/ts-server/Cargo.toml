@@ -7,6 +7,26 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+ts-application.workspace = true
+ts-infrastructure.workspace = true
+axum-server = { version = "0.9", features = ["tls-rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12", "logging", "prefer-post-quantum"] }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal"] }
+clap = { version = "4", features = ["derive"] }
+tower-http = { version = "0.6", features = ["fs"] }
+tracing = "0.1"
+rpassword = "7"
+thiserror = "2"
+sqlx = { version = "0.9", default-features = false, features = ["sqlite"] }
 
 [lints]
 workspace = true
+
+[dev-dependencies]
+base64 = "0.22"
+http-body-util = "0.1"
+rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs", "pem"] }
+tempfile = "3"
+tokio = { version = "1", features = ["net", "time"] }
+tower = { version = "0.5", features = ["util"] }

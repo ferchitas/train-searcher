@@ -7,6 +7,31 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+ts-application.workspace = true
+ts-domain.workspace = true
+base64 = "0.22"
+thiserror = "2"
+axum = "0.8"
+serde_json = "1"
+tracing = "0.1"
+serde = { version = "1", features = ["derive"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tower-http = { version = "0.6", features = ["set-header"] }
+jiff = "1"
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite", "migrate", "macros"] }
+argon2 = "0.6.0"
+tower-sessions = { version = "0.15", features = ["private"] }
+tower-sessions-sqlx-store = { version = "0.16", features = ["sqlite"] }
+getrandom = "0.4"
+tokio = { version = "1", features = ["rt"] }
 
 [lints]
 workspace = true
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+jsonschema = "0.68.0"
+serde_norway = "0.9.42"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tower = { version = "0.5", features = ["util"] }

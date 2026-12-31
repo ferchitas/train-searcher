@@ -15,7 +15,7 @@ En 001 los proveedores son *fixtures*; los adaptadores reales llegan en 003–00
 | Aspecto | Valor |
 |---|---|
 | **Language/Version** | Rust estable (edición 2024); TypeScript estricto con Angular estable actual (se fija en el scaffold). |
-| **Primary Dependencies** | **Backend:** `axum` 0.8, `tokio`, `axum-server` + `rustls`, `tower-http`, `tower_governor`, `tower-sessions` + store `sqlx`, `sqlx` 0.8 (SQLite), `argon2`, `serde`, `jiff`, `tracing`, `thiserror`, `futures` (solo en application). **Frontend:** Angular (standalone, signals), `openapi-typescript`. |
+| **Primary Dependencies** | **Backend:** `axum` 0.8, `tokio`, `axum-server` + `rustls`, `tower-http`, `tower_governor`, `tower-sessions` + store `sqlx`, `sqlx` 0.9 (SQLite), `argon2`, `serde`, `jiff`, `tracing`, `thiserror`, `futures` (solo en application). **Frontend:** Angular (standalone, signals), `openapi-typescript`. |
 | **Storage** | SQLite (`sqlx migrate`): `owners`, `abono_settings` y sesiones. |
 | **Testing** | **Backend:** `cargo test`, `wiremock` (reservado para 003–005), `jsonschema` (contrato), `cargo llvm-cov`. **Frontend:** runner del Angular CLI (Vitest) y Playwright. |
 | **Target Platform** | PC doméstico siempre encendido (Linux o Windows) que sirve HTTPS en la red local; navegadores modernos de escritorio y móvil. |

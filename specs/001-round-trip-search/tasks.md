@@ -49,35 +49,35 @@ description: "Task list for 001-round-trip-search"
 
 ### Shared kernel (`ts-domain::shared`)
 
-- [ ] T010 [P] Test y luego implementación de `Money` en `backend/crates/ts-domain/src/shared/money.rs` (data-model.md `Money.cents`): rechaza negativos; suma y comparación; formato `"31,00 €"`.
-- [ ] T011 [P] Test y luego implementación de `ServiceDate` en `backend/crates/ts-domain/src/shared/service_date.rs` (data-model.md `ServiceDate.year/month/day`): fechas inválidas, bisiestos, `Ord`, parseo `YYYY-MM-DD`.
-- [ ] T012 [P] Test y luego implementación de `ClockTime` y `Minutes` en `backend/crates/ts-domain/src/shared/clock_time.rs` (data-model.md `ClockTime.minutes`, `Minutes`): rango 0..=1439, parseo `HH:MM`, diferencia en minutos. Igual para `Timestamp` en `backend/crates/ts-domain/src/shared/timestamp.rs` (data-model.md `Timestamp.epoch_seconds`): rechaza negativos, `Ord`, formato RFC 3339.
-- [ ] T013 [P] Test y luego implementación de `Operator`, `TrainType`, `CityId` y `OwnerId` en `backend/crates/ts-domain/src/shared/identifiers.rs` (data-model.md `Operator`, `TrainType`, `CityId`, `OwnerId`): `Operator::from` desconocido → `DOM_SHARED_001`; normalización de `TrainType`; patrón de `CityId`; `OwnerId > 0`.
-- [ ] T014 [P] Definir `DomainError` (código y mensaje, sin HTTP) y el alias `BoxFuture` en `backend/crates/ts-domain/src/shared/{error.rs,future.rs}` (data-model.md "Mapa de errores").
+- [X] T010 [P] Test y luego implementación de `Money` en `backend/crates/ts-domain/src/shared/money.rs` (data-model.md `Money.cents`): rechaza negativos; suma y comparación; formato `"31,00 €"`.
+- [X] T011 [P] Test y luego implementación de `ServiceDate` en `backend/crates/ts-domain/src/shared/service_date.rs` (data-model.md `ServiceDate.year/month/day`): fechas inválidas, bisiestos, `Ord`, parseo `YYYY-MM-DD`.
+- [X] T012 [P] Test y luego implementación de `ClockTime` y `Minutes` en `backend/crates/ts-domain/src/shared/clock_time.rs` (data-model.md `ClockTime.minutes`, `Minutes`): rango 0..=1439, parseo `HH:MM`, diferencia en minutos. Igual para `Timestamp` en `backend/crates/ts-domain/src/shared/timestamp.rs` (data-model.md `Timestamp.epoch_seconds`): rechaza negativos, `Ord`, formato RFC 3339.
+- [X] T013 [P] Test y luego implementación de `Operator`, `TrainType`, `CityId` y `OwnerId` en `backend/crates/ts-domain/src/shared/identifiers.rs` (data-model.md `Operator`, `TrainType`, `CityId`, `OwnerId`): `Operator::from` desconocido → `DOM_SHARED_001`; normalización de `TrainType`; patrón de `CityId`; `OwnerId > 0`.
+- [X] T014 [P] Definir `DomainError` (código y mensaje, sin HTTP) y el alias `BoxFuture` en `backend/crates/ts-domain/src/shared/{error.rs,future.rs}` (data-model.md "Mapa de errores").
 
 ### Aplicación e infraestructura común
 
-- [ ] T015 Test y luego implementación de `Dispatcher` con `QueryHandler<Q>` y `CommandHandler<C>` en `backend/crates/ts-application/src/shared/dispatcher.rs` (R10): registro tipado, despacho y error si falta un handler.
-- [ ] T016 [P] Test y luego implementación de la carga de configuración por entorno en `backend/crates/ts-infrastructure/src/shared/config.rs`, con las variables de quickstart.md. Falla si faltan `TS_OWNER_PASSWORD_HASH` o `TS_SESSION_SECRET`. Rechaza el bind `0.0.0.0` sin `TS_ALLOW_PUBLIC_BIND=true` (FR-028).
-- [ ] T017 [P] Test y luego implementación del mapeo de errores a HTTP en `backend/crates/ts-infrastructure/src/shared/error_mapping.rs`. Es el punto único que convierte `DOM_`/`IN_`/`OUT_` en el código HTTP y el cuerpo `ErrorResponse` (contracts/openapi.yaml). Un `5xx` devuelve mensaje genérico (FR-027).
-- [ ] T018 [P] Configurar `tracing` en `backend/crates/ts-infrastructure/src/shared/tracing.rs` con redacción de campos (`password`, `cookie`, `csrf`, `*_secret`). Un test comprueba que no aparecen en la salida capturada (FR-027).
-- [ ] T019 [P] Test y luego implementación del middleware de cabeceras de seguridad (CSP, HSTS, `nosniff`, `Referrer-Policy`, `frame-ancestors`) en `backend/crates/ts-infrastructure/src/shared/security_headers.rs` (FR-026, R6).
-- [ ] T020 [P] Test y luego implementación del adaptador `SystemClock` (puerto `Clock`, con `jiff` y `Europe/Madrid`) en `backend/crates/ts-infrastructure/src/search/adapter/out/clock.rs` (FR-006). El puerto se declara en `backend/crates/ts-domain/src/search/port/out/clock.rs`.
-- [ ] T021 Crear el pool SQLite y las migraciones `backend/migrations/0001_owners.sql` (con la semilla `id = 1`) y `0002_sessions.sql` en `backend/crates/ts-infrastructure/src/shared/db.rs` (data-model.md "Esquema SQLite"). Test de integración con SQLite temporal.
+- [X] T015 Test y luego implementación de `Dispatcher` con `QueryHandler<Q>` y `CommandHandler<C>` en `backend/crates/ts-application/src/shared/dispatcher.rs` (R10): registro tipado, despacho y error si falta un handler.
+- [X] T016 [P] Test y luego implementación de la carga de configuración por entorno en `backend/crates/ts-infrastructure/src/shared/config.rs`, con las variables de quickstart.md. Falla si faltan `TS_OWNER_PASSWORD_HASH` o `TS_SESSION_SECRET`. Rechaza el bind `0.0.0.0` sin `TS_ALLOW_PUBLIC_BIND=true` (FR-028).
+- [X] T017 [P] Test y luego implementación del mapeo de errores a HTTP en `backend/crates/ts-infrastructure/src/shared/error_mapping.rs`. Es el punto único que convierte `DOM_`/`IN_`/`OUT_` en el código HTTP y el cuerpo `ErrorResponse` (contracts/openapi.yaml). Un `5xx` devuelve mensaje genérico (FR-027).
+- [X] T018 [P] Configurar `tracing` en `backend/crates/ts-infrastructure/src/shared/tracing.rs` con redacción de campos (`password`, `cookie`, `csrf`, `*_secret`). Un test comprueba que no aparecen en la salida capturada (FR-027).
+- [X] T019 [P] Test y luego implementación del middleware de cabeceras de seguridad (CSP, HSTS, `nosniff`, `Referrer-Policy`, `frame-ancestors`) en `backend/crates/ts-infrastructure/src/shared/security_headers.rs` (FR-026, R6).
+- [X] T020 [P] Test y luego implementación del adaptador `SystemClock` (puerto `Clock`, con `jiff` y `Europe/Madrid`) en `backend/crates/ts-infrastructure/src/search/adapter/out/clock.rs` (FR-006). El puerto se declara en `backend/crates/ts-domain/src/search/port/out/clock.rs`.
+- [X] T021 Crear el pool SQLite y las migraciones `backend/migrations/0001_owners.sql` (con la semilla `id = 1`) y `0002_sessions.sql` en `backend/crates/ts-infrastructure/src/shared/db.rs` (data-model.md "Esquema SQLite"). Test de integración con SQLite temporal.
 
 ### Acceso seguro (FR-023–FR-028)
 
-- [ ] T022 Test y luego implementación del subcomando `hash-password` (Argon2id, salida PHC) en `backend/crates/ts-infrastructure/src/access/password.rs`, con verificación en tiempo constante (R4).
-- [ ] T023 Test de componente (fallido) en `backend/crates/ts-infrastructure/tests/access_component.rs`. Cubre:
+- [X] T022 Test y luego implementación del subcomando `hash-password` (Argon2id, salida PHC) en `backend/crates/ts-infrastructure/src/access/password.rs`, con verificación en tiempo constante (R4).
+- [X] T023 Test de componente (fallido) en `backend/crates/ts-infrastructure/tests/access_component.rs`. Cubre:
   - `POST /v1/sessions` correcto → `204` con cookie `HttpOnly`, `Secure` y `SameSite=Strict`;
   - contraseña errónea → `401` `IN_ACCESS_001`;
   - `GET /v1/sessions/current` → `csrfToken`;
   - `DELETE` sin CSRF → `403`;
   - ruta protegida sin cookie → `401` `IN_ACCESS_002`.
-- [ ] T024 Implementar las sesiones (`tower-sessions` con store SQLite, caducidad por inactividad de 7 días y rotación del id al hacer login) y el controlador de `/v1/sessions` en `backend/crates/ts-infrastructure/src/access/{session.rs,controller.rs}` hasta que T023 pase (FR-023, FR-024).
-- [ ] T025 Implementar el middleware de autenticación y el de CSRF (`X-CSRF-Token` en toda petición no-GET salvo el login) en `backend/crates/ts-infrastructure/src/access/guard.rs` (FR-024).
-- [ ] T026 Test y luego implementación de los límites con `tower_governor` en `backend/crates/ts-infrastructure/src/access/rate_limit.rs` (R5, SC-006): login, 5 fallos por minuto por IP → `429` con `Retry-After` y bloqueo de 15 min; búsquedas, 10 por minuto por sesión.
-- [ ] T027 Crear el composition root en `backend/crates/ts-server/src/main.rs`:
+- [X] T024 Implementar las sesiones (`tower-sessions` con store SQLite, caducidad por inactividad de 7 días y rotación del id al hacer login) y el controlador de `/v1/sessions` en `backend/crates/ts-infrastructure/src/access/{session.rs,controller.rs}` hasta que T023 pase (FR-023, FR-024).
+- [X] T025 Implementar el middleware de autenticación y el de CSRF (`X-CSRF-Token` en toda petición no-GET salvo el login) en `backend/crates/ts-infrastructure/src/access/guard.rs` (FR-024).
+- [X] T026 Test y luego implementación de los límites con `tower_governor` en `backend/crates/ts-infrastructure/src/access/rate_limit.rs` (R5, SC-006): login, 5 fallos por minuto por IP → `429` con `Retry-After` y bloqueo de 15 min; búsquedas, 10 por minuto por sesión.
+- [X] T027 Crear el composition root en `backend/crates/ts-server/src/main.rs`:
   - CLI con los subcomandos `serve` y `hash-password`;
   - TLS con `axum-server` y `rustls`, usando `TS_TLS_CERT`/`TS_TLS_KEY`;
   - `ServeDir` para `frontend/dist` con fallback a `index.html`;
@@ -86,10 +86,10 @@ description: "Task list for 001-round-trip-search"
 
 ### Frontend común
 
-- [ ] T028 [P] Test y luego implementación de `csrfInterceptor` (añade `X-CSRF-Token` en peticiones no-GET) y `authErrorInterceptor` (un `401` redirige a `/login` y guarda el formulario de búsqueda en `sessionStorage`) en `frontend/src/app/core/http/`.
-- [ ] T029 [P] Test y luego implementación de `SessionService` (signals: autenticado y token CSRF) y `authGuard` en `frontend/src/app/core/auth/`.
-- [ ] T030 Test y luego implementación de la pantalla de login en `frontend/src/app/features/login/` (contraseña, error genérico, mensaje de "demasiados intentos" ante un `429`) y de las rutas en `frontend/src/app/app.routes.ts`.
-- [ ] T031 [P] Test y luego implementación de los pipes `money` (céntimos → `"31,00 €"`) y `clockTime` en `frontend/src/app/shared/format/` (FR-021).
+- [X] T028 [P] Test y luego implementación de `csrfInterceptor` (añade `X-CSRF-Token` en peticiones no-GET) y `authErrorInterceptor` (un `401` redirige a `/login` y guarda el formulario de búsqueda en `sessionStorage`) en `frontend/src/app/core/http/`.
+- [X] T029 [P] Test y luego implementación de `SessionService` (signals: autenticado y token CSRF) y `authGuard` en `frontend/src/app/core/auth/`.
+- [X] T030 Test y luego implementación de la pantalla de login en `frontend/src/app/features/login/` (contraseña, error genérico, mensaje de "demasiados intentos" ante un `429`) y de las rutas en `frontend/src/app/app.routes.ts`.
+- [X] T031 [P] Test y luego implementación de los pipes `money` (céntimos → `"31,00 €"`) y `clockTime` en `frontend/src/app/shared/format/` (FR-021).
 
 **Checkpoint**: el servidor arranca por HTTPS, se puede entrar y salir, y las rutas protegidas responden `401` sin sesión.
 
