@@ -1,6 +1,21 @@
 {
-  "universe_usage_history": [],
-  "assignment_cast_snapshots": {},
-  "transaction_id": "32e0ed79-b8f5-4979-a38c-ebfc50d51d17",
-  "registry_revision": 1
+  "universe_usage_history": [
+    {
+      "universe": "Futurama",
+      "assignment_id": "init-2026-12-31",
+      "used_at": "2026-12-31T15:45:00.000Z"
+    }
+  ],
+  "assignment_cast_snapshots": {
+    "init-2026-12-31": {
+      "farnsworth": "Farnsworth",
+      "bender": "Bender",
+      "amy": "Amy",
+      "hermes": "Hermes",
+      "leela": "Leela",
+      "kif": "Kif"
+    }
+  },
+  "transaction_id": "2b18a9be-f6d1-4289-b8d0-277ae5c74740",
+  "registry_revision": 2
 }

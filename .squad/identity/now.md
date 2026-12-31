@@ -1,9 +1,9 @@
 ---
-updated_at: 2026-12-31T15:20:52.583Z
-focus_area: Initial setup
+updated_at: 2026-12-31T15:45:00.000Z
+focus_area: Spec Kit setup — first feature specification
 active_issues: []
 ---
 
 # What We're Focused On
 
-Getting started. Updated by coordinator at session start.
+Equipo contratado y constitución ratificada. Siguiente paso: `/speckit-specify` de la primera feature (búsqueda ida/vuelta más barata con preferencias horarias y favoritos).
