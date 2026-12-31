@@ -58,7 +58,7 @@ description: "Task list for 001-round-trip-search"
 ### Aplicación e infraestructura común
 
 - [X] T015 Test y luego implementación de `Dispatcher` con `QueryHandler<Q>` y `CommandHandler<C>` en `backend/crates/ts-application/src/shared/dispatcher.rs` (R10): registro tipado, despacho y error si falta un handler.
-- [ ] T016 [P] Test y luego implementación de la carga de configuración por entorno en `backend/crates/ts-infrastructure/src/shared/config.rs`, con las variables de quickstart.md. Falla si faltan `TS_OWNER_PASSWORD_HASH` o `TS_SESSION_SECRET`. Rechaza el bind `0.0.0.0` sin `TS_ALLOW_PUBLIC_BIND=true` (FR-028).
+- [X] T016 [P] Test y luego implementación de la carga de configuración por entorno en `backend/crates/ts-infrastructure/src/shared/config.rs`, con las variables de quickstart.md. Falla si faltan `TS_OWNER_PASSWORD_HASH` o `TS_SESSION_SECRET`. Rechaza el bind `0.0.0.0` sin `TS_ALLOW_PUBLIC_BIND=true` (FR-028).
 - [ ] T017 [P] Test y luego implementación del mapeo de errores a HTTP en `backend/crates/ts-infrastructure/src/shared/error_mapping.rs`. Es el punto único que convierte `DOM_`/`IN_`/`OUT_` en el código HTTP y el cuerpo `ErrorResponse` (contracts/openapi.yaml). Un `5xx` devuelve mensaje genérico (FR-027).
 - [ ] T018 [P] Configurar `tracing` en `backend/crates/ts-infrastructure/src/shared/tracing.rs` con redacción de campos (`password`, `cookie`, `csrf`, `*_secret`). Un test comprueba que no aparecen en la salida capturada (FR-027).
 - [ ] T019 [P] Test y luego implementación del middleware de cabeceras de seguridad (CSP, HSTS, `nosniff`, `Referrer-Policy`, `frame-ancestors`) en `backend/crates/ts-infrastructure/src/shared/security_headers.rs` (FR-026, R6).
