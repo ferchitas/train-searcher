@@ -7,8 +7,17 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+ts-application.workspace = true
+ts-domain.workspace = true
 base64 = "0.22"
 thiserror = "2"
+axum = "0.8"
+serde_json = "1"
+tracing = "0.1"
+serde = { version = "1", features = ["derive"] }
 
 [lints]
 workspace = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
