@@ -20,7 +20,7 @@ How to decide who handles what.
 2. **Farnsworth** crea una GitHub Issue por tarea (o grupo coherente de tareas `[P]`) de `tasks.md`:
    - Título: `[T###] {descripción}` · Cuerpo: enlace a `specs/NNN-*/tasks.md`, criterios de aceptación de `spec.md`, dependencias (`Depends on #N`).
    - Labels: `squad` + `squad:{member}` según la tabla anterior.
-3. El miembro asignado implementa con TDD en una rama `feat/NNN-T###-slug`, marca `[X]` la tarea en `tasks.md` y abre PR con `Closes #N`.
+3. Se trabaja **una rama y un PR por fase o historia** de `tasks.md` (`feat/NNN-{fase}`, p. ej. `feat/001-phase1-setup`, `feat/001-us1`), con **un commit por tarea** (`... (T###)`). Al completar cada tarea se marca `[X]` en `tasks.md`; el PR incluye `Closes #N` de todas sus tareas.
 4. **Hermes** escribe/valida tests en paralelo desde los criterios de aceptación.
 5. **Leela** revisa todo PR; **Kif** revisa además los que tocan adaptadores, persistencia, configuración, auth o dependencias.
 6. Al cerrar la feature, **Farnsworth** ejecuta `/speckit-converge` para detectar trabajo restante.

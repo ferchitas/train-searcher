@@ -39,3 +39,10 @@
 - Constitución v1.2.0 (MINOR):
   - Principio V: selección por precio efectivo, con el abono como última opción y desempate por la mejor hora de cada tramo; la vuelta prefiere la banda 16:00–17:00.
   - Principio IV: los tests unitarios del frontend usan el runner por defecto del Angular CLI (Vitest).
+
+## 2026-12-31 — Analyze 001, issues y flujo de PR
+
+- /speckit-analyze de 001 resuelto: logging por adaptador (T051, T052, T077), citas de campos, VO `Timestamp`, `not_before` calculado en el handler y contrato más estricto. Constitución v1.2.1 (PATCH, redacción de favoritos).
+- Issues #1–#87 creadas (issue #N = tarea T0NN), milestone "001 Round-trip search".
+- Flujo: una rama y un PR por fase o historia, un commit por tarea, `Closes #N` en el PR.
+- Entorno local Windows sin admin: Rust con toolchain GNU (rustup en el perfil de usuario) y MinGW (WinLibs) como compilador de C. La CI usa Linux.

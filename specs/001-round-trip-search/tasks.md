@@ -311,7 +311,7 @@ US1, luego US2, luego US3, luego US4, y al final Polish. Cada historia se valida
 
 ### Squad
 
-Farnsworth crea una issue `[T###]` por tarea, con etiqueta `squad:<owner>`. Cada issue se trabaja en su rama `feat/001-T###-slug`. Leela aprueba todo PR; Kif revisa T022–T027, T082 y T085.
+Farnsworth crea una issue `[T###]` por tarea, con etiqueta `squad:<owner>` (issue #N = tarea T0NN). Se trabaja una rama y un PR por fase o historia (`feat/001-phase1-setup`, `feat/001-foundational`, `feat/001-us1`…), con un commit por tarea y `Closes #N` de todas sus tareas en el PR. Leela aprueba todo PR; Kif revisa T022–T027, T082 y T085.
 
 ---
 
