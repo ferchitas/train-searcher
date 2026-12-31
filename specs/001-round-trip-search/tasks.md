@@ -50,7 +50,7 @@ description: "Task list for 001-round-trip-search"
 ### Shared kernel (`ts-domain::shared`)
 
 - [X] T010 [P] Test y luego implementación de `Money` en `backend/crates/ts-domain/src/shared/money.rs` (data-model.md `Money.cents`): rechaza negativos; suma y comparación; formato `"31,00 €"`.
-- [ ] T011 [P] Test y luego implementación de `ServiceDate` en `backend/crates/ts-domain/src/shared/service_date.rs` (data-model.md `ServiceDate.year/month/day`): fechas inválidas, bisiestos, `Ord`, parseo `YYYY-MM-DD`.
+- [X] T011 [P] Test y luego implementación de `ServiceDate` en `backend/crates/ts-domain/src/shared/service_date.rs` (data-model.md `ServiceDate.year/month/day`): fechas inválidas, bisiestos, `Ord`, parseo `YYYY-MM-DD`.
 - [ ] T012 [P] Test y luego implementación de `ClockTime` y `Minutes` en `backend/crates/ts-domain/src/shared/clock_time.rs` (data-model.md `ClockTime.minutes`, `Minutes`): rango 0..=1439, parseo `HH:MM`, diferencia en minutos. Igual para `Timestamp` en `backend/crates/ts-domain/src/shared/timestamp.rs` (data-model.md `Timestamp.epoch_seconds`): rechaza negativos, `Ord`, formato RFC 3339.
 - [ ] T013 [P] Test y luego implementación de `Operator`, `TrainType`, `CityId` y `OwnerId` en `backend/crates/ts-domain/src/shared/identifiers.rs` (data-model.md `Operator`, `TrainType`, `CityId`, `OwnerId`): `Operator::from` desconocido → `DOM_SHARED_001`; normalización de `TrainType`; patrón de `CityId`; `OwnerId > 0`.
 - [X] T014 [P] Definir `DomainError` (código y mensaje, sin HTTP) y el alias `BoxFuture` en `backend/crates/ts-domain/src/shared/{error.rs,future.rs}` (data-model.md "Mapa de errores").
