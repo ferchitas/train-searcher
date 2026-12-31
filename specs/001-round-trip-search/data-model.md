@@ -222,5 +222,6 @@ tower_sessions   -- migración 0002 (esquema de tower-sessions-sqlx-store)
 | `IN_ACCESS_002` | Sin sesión | 401 |
 | `IN_ACCESS_003` | CSRF inválido | 403 |
 | `IN_ACCESS_004` | Demasiadas peticiones | 429 |
+| `IN_ACCESS_005` | Cuerpo de login mal formado | 400 |
 | `OUT_PERSIST_001` | Error de persistencia | 500 (mensaje genérico) |
 | `OUT_INTERNAL_001` | Fallo interno inesperado (p. ej. handler sin registrar) | 500 (mensaje genérico) |

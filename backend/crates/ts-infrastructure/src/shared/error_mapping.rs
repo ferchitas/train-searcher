@@ -19,6 +19,8 @@ pub mod codes {
     pub const IN_ACCESS_BAD_CSRF: &str = "IN_ACCESS_003";
     /// Rate limit exceeded.
     pub const IN_ACCESS_TOO_MANY: &str = "IN_ACCESS_004";
+    /// Malformed login request body.
+    pub const IN_ACCESS_MALFORMED: &str = "IN_ACCESS_005";
     /// Unexpected internal failure (wiring bug, panic guard).
     pub const OUT_INTERNAL: &str = "OUT_INTERNAL_001";
 }

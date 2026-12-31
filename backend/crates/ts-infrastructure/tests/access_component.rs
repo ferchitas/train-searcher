@@ -30,8 +30,11 @@ fn password_hash() -> String {
 
 async fn app() -> Router {
     let pool = db::connect("sqlite::memory:").await.unwrap();
-    let settings =
-        AccessSettings::new(Secret::new(password_hash()), Secret::new((0..64).collect()));
+    let settings = AccessSettings::new(
+        Secret::new(password_hash()),
+        &Secret::new((0..64).collect()),
+    )
+    .unwrap();
     let protected = Router::new().route(
         "/v1/ping",
         get(|| async { "pong" }).post(|| async { "posted" }),
