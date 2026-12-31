@@ -5,6 +5,9 @@ version = 4
 [[package]]
 name = "ts-application"
 version = "0.1.0"
+dependencies = [
+ "ts-domain",
+]
 
 [[package]]
 name = "ts-domain"

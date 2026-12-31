@@ -18,6 +18,7 @@ publish = false
 #   ts-infrastructure -> ts-application, ts-domain
 #   ts-server         -> all three
 [workspace.dependencies]
+ts-domain = { path = "crates/ts-domain" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
