@@ -20,6 +20,7 @@ publish = false
 [workspace.dependencies]
 ts-domain = { path = "crates/ts-domain" }
 ts-application = { path = "crates/ts-application" }
+ts-infrastructure = { path = "crates/ts-infrastructure" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -30,7 +31,4 @@ all = { level = "deny", priority = -1 }
 
 # Argon2 is unusably slow unoptimised; keep tests fast.
 [profile.dev.package.argon2]
-opt-level = 3
-
-[profile.dev.package.blake2]
 opt-level = 3

@@ -58,3 +58,21 @@ pub fn router(settings: AccessSettings, pool: SqlitePool, protected: Router) -> 
         .merge(guarded)
         .layer(session::layer(pool, settings.session_key))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rejects_session_keys_shorter_than_64_bytes() {
+        let result = AccessSettings::new(Secret::new("hash".into()), &Secret::new(vec![0; 63]));
+
+        assert!(matches!(
+            result,
+            Err(ConfigError::Invalid {
+                var: "TS_SESSION_SECRET",
+                ..
+            })
+        ));
+    }
+}

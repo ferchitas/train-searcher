@@ -73,7 +73,12 @@ pub struct Config {
     pub provider_timeout: Duration,
     /// Provider cache time-to-live (`TS_CACHE_TTL_SECS`).
     pub cache_ttl: Duration,
+    /// Directory of the compiled web app (`TS_STATIC_DIR`).
+    pub static_dir: PathBuf,
 }
+
+/// Default `TS_STATIC_DIR`: Angular build output, relative to `backend/`.
+pub const DEFAULT_STATIC_DIR: &str = "../frontend/dist/train-searcher/browser";
 
 impl Config {
     /// Loads the configuration from the process environment.
@@ -143,6 +148,9 @@ impl Config {
                 "15",
             )?,
             cache_ttl: seconds("TS_CACHE_TTL_SECS", get("TS_CACHE_TTL_SECS"), "600")?,
+            static_dir: get("TS_STATIC_DIR")
+                .unwrap_or_else(|| DEFAULT_STATIC_DIR.to_owned())
+                .into(),
         })
     }
 }
@@ -226,6 +234,7 @@ mod tests {
         assert_eq!(config.providers, vec!["fixture"]);
         assert_eq!(config.provider_timeout, Duration::from_secs(15));
         assert_eq!(config.cache_ttl, Duration::from_secs(600));
+        assert_eq!(config.static_dir, PathBuf::from(DEFAULT_STATIC_DIR));
     }
 
     #[test]
@@ -237,6 +246,7 @@ mod tests {
             ("TS_PROVIDERS", " fixture , renfe ,".to_owned()),
             ("TS_PROVIDER_TIMEOUT_SECS", "5".to_owned()),
             ("TS_CACHE_TTL_SECS", "60".to_owned()),
+            ("TS_STATIC_DIR", "/srv/web".to_owned()),
         ]);
 
         let config = load(&vars).unwrap();
@@ -246,6 +256,7 @@ mod tests {
         assert_eq!(config.providers, vec!["fixture", "renfe"]);
         assert_eq!(config.provider_timeout, Duration::from_secs(5));
         assert_eq!(config.cache_ttl, Duration::from_secs(60));
+        assert_eq!(config.static_dir, PathBuf::from("/srv/web"));
     }
 
     #[test]
