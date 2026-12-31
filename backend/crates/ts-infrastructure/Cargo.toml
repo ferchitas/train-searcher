@@ -25,6 +25,9 @@ argon2 = "0.6.0"
 workspace = true
 
 [dev-dependencies]
+http-body-util = "0.1.5"
+jsonschema = "0.68.0"
+serde_norway = "0.9.42"
 tempfile = "3"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 tower = { version = "0.5", features = ["util"] }

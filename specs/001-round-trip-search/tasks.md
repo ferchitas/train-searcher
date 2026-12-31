@@ -68,7 +68,7 @@ description: "Task list for 001-round-trip-search"
 ### Acceso seguro (FR-023–FR-028)
 
 - [X] T022 Test y luego implementación del subcomando `hash-password` (Argon2id, salida PHC) en `backend/crates/ts-infrastructure/src/access/password.rs`, con verificación en tiempo constante (R4).
-- [ ] T023 Test de componente (fallido) en `backend/crates/ts-infrastructure/tests/access_component.rs`. Cubre:
+- [X] T023 Test de componente (fallido) en `backend/crates/ts-infrastructure/tests/access_component.rs`. Cubre:
   - `POST /v1/sessions` correcto → `204` con cookie `HttpOnly`, `Secure` y `SameSite=Strict`;
   - contraseña errónea → `401` `IN_ACCESS_001`;
   - `GET /v1/sessions/current` → `csrfToken`;
