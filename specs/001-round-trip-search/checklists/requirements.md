@@ -32,4 +32,5 @@
 ## Notes
 
 - Validado en 1 iteración. Aclaraciones resueltas con el usuario: vuelta mismo día por defecto (fecha opcional), límite de ida por hora de salida, aviso fuera de franja en ida y vuelta, abono como última opción (31 € por trayecto, AVE/Avlo/Alvia/Euromed/Intercity), recomendación por precio efectivo con desempate por hora, listado por hora de salida.
+- Clarify (2026-12-31): 4 preguntas integradas (resultado de una vez con timeout por operador, ajustes del abono persistidos e interruptor por búsqueda, despliegue en LAN con seguridad completa FR-023..028, búsqueda de un solo tramo). Los controles de seguridad citan mecanismos estándar (hash robusto, atributos de cookie, cabeceras) como criterios verificables, no como elección de framework.
 - Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`

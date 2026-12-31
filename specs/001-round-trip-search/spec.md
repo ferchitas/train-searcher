@@ -8,6 +8,15 @@
 
 **Input**: User description: "Una web que, dada una fecha, un origen y un destino, consulte Renfe, Ouigo e Iryo y saque la ida y la vuelta más baratas. Ida lo antes posible y como muy tarde a las 9; vuelta entre las 14 y las 18. Si no hay nada en franja, mostrar lo más cercano con un aviso. Tengo un abono de Renfe con el que cada trayecto me cuesta 31 €; si comprar en Ouigo, Iryo o la web de Renfe es más barato hay que indicar el precio y dónde comprar, y si es más caro, indicar que hay que usar el abono. Lo más importante es el precio, pero los resultados se ordenan por hora de salida."
 
+## Clarifications
+
+### Session 2026-12-31
+
+- Q: ¿Los resultados aparecen progresivamente por operador o de una vez? → A: De una vez, con indicador de carga y tiempo máximo de espera por operador.
+- Q: ¿Dónde se configura el abono? → A: En una pantalla de ajustes de la web, guardada por el backend en la base de datos, más un interruptor "usar abono" en cada búsqueda. El contador de billetes queda para la mejora de seguimiento del abono.
+- Q: ¿Dónde se ejecuta la app y cómo se protege el acceso? → A: En un PC de casa siempre encendido (front y back), accesible desde la red local; más adelante posiblemente desde fuera vía VPN. Se aplican todas las medidas de seguridad necesarias: acceso con contraseña única, sesiones seguras, límites de intentos y de búsquedas, cabeceras de seguridad, HTTPS y secretos fuera del repositorio.
+- Q: ¿Se puede buscar un solo tramo? → A: Por defecto ida y vuelta; un check "solo un tramo" permite buscar solo la ida o solo la vuelta.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Saber qué ida y qué vuelta comprar y dónde (Priority: P1)
@@ -26,7 +35,9 @@ Como viajero con abono de Renfe, indico fecha de ida, ciudad de origen y ciudad 
 4. **Given** dos opciones con el mismo precio efectivo, **When** busco, **Then** en la ida se recomienda la de salida más temprana y en la vuelta la de salida más cercana a la banda 16:00–17:00.
 5. **Given** que la mejor ida se compra en Ouigo y la mejor vuelta requiere el abono, **When** busco, **Then** se recomiendan ambas formas de compra por separado y se muestra el coste total.
 6. **Given** que no indico fecha de vuelta, **When** busco, **Then** la vuelta se busca el mismo día de la ida; **Given** que indico una fecha de vuelta, **Then** la vuelta se busca en esa fecha.
-7. **Given** que el abono está marcado como no disponible, **When** busco, **Then** solo se recomiendan compras directas.
+7. **Given** que el abono está marcado como no disponible en los ajustes, o que desactivo "usar abono" en la búsqueda, **When** busco, **Then** solo se recomiendan compras directas.
+8. **Given** que cambio en la pantalla de ajustes el precio del abono o los tipos de tren cubiertos, **When** vuelvo a buscar (incluso tras reiniciar la aplicación), **Then** la recomendación usa los valores guardados.
+9. **Given** que marco "solo un tramo" y elijo solo vuelta, **When** busco, **Then** solo se muestra la vuelta (franja 14:00–18:00) con su recomendación y su precio como total.
 
 ---
 
@@ -92,6 +103,8 @@ Como viajero, si un operador no responde o falla, quiero ver los resultados de l
 - Fecha fuera del periodo de venta de un operador o trayecto no cubierto por un operador: ese operador no aporta resultados y no se considera un fallo.
 - El formato de respuesta de un operador cambia: se trata como fallo de ese operador; nunca se muestran precios u horarios inventados.
 - Búsqueda repetida con los mismos datos en poco tiempo: se pueden reutilizar resultados recientes (máximo 10 minutos), indicando su antigüedad.
+- Sesión caducada durante el uso: la siguiente acción redirige a la pantalla de acceso sin perder los datos introducidos en el formulario de búsqueda.
+- Primer arranque sin contraseña configurada: la aplicación no expone ninguna funcionalidad hasta que se configure.
 
 ## Requirements *(mandatory)*
 
@@ -100,12 +113,14 @@ Como viajero, si un operador no responde o falla, quiero ver los resultados de l
 **Entrada y validación**
 
 - **FR-001**: Los usuarios MUST poder buscar indicando fecha de ida, ciudad de origen y ciudad de destino, y opcionalmente fecha de vuelta; sin fecha de vuelta, la vuelta es el mismo día que la ida.
+- **FR-001a**: Por defecto la búsqueda es de ida y vuelta. Un check "solo un tramo" MUST permitir elegir buscar solo la ida o solo la vuelta, con una única fecha; en ese caso solo se calcula, muestra y suma el tramo elegido, con sus franjas y reglas, y no aplica FR-017. La vuelta siempre va de la ciudad de destino a la de origen, también en "solo vuelta".
 - **FR-002**: El sistema MUST rechazar búsquedas con origen igual a destino, fecha de ida pasada o fecha de vuelta anterior a la de ida, explicando el motivo.
 
 **Consulta**
 
 - **FR-003**: El sistema MUST consultar Renfe, Ouigo e Iryo en cada búsqueda y combinar sus resultados.
 - **FR-004**: El sistema MUST seguir devolviendo resultados cuando uno o dos operadores fallen o no respondan a tiempo, indicando qué operadores no se han incluido.
+- **FR-004a**: El sistema MUST consultar los operadores en paralelo y devolver el resultado completo de una sola vez; mientras tanto la interfaz MUST mostrar un indicador de carga. Cada operador tiene un tiempo máximo de espera configurable (por defecto 15 s); superado, se trata como fallo de ese operador.
 - **FR-005**: El sistema MUST limitar la frecuencia de consultas a cada operador y puede reutilizar resultados de hasta 10 minutos de antigüedad, indicando la antigüedad de los datos.
 - **FR-006**: El sistema MUST interpretar todas las horas en la hora oficial peninsular española.
 
@@ -119,8 +134,10 @@ Como viajero, si un operador no responde o falla, quiero ver los resultados de l
 
 **Precio efectivo y abono**
 
-- **FR-012**: El abono MUST estar configurado con un precio fijo por trayecto (31 €) y un conjunto de tipos de tren de Renfe cubiertos (AVE, Avlo, Alvia, Euromed, Intercity), y poder marcarse como disponible o no disponible.
-- **FR-013**: Para cada tramo, el sistema MUST calcular la recomendación así: si el menor precio directo entre los candidatos es ≤ precio del abono, se recomienda ese tren con compra directa en su operador; si es > precio del abono y existe un candidato cubierto por el abono y el abono está disponible, se recomienda usar el abono en el candidato cubierto con mejor hora; en otro caso, se recomienda el tren de menor precio directo.
+- **FR-012**: El abono MUST tener un precio fijo por trayecto (por defecto 31 €), un conjunto de tipos de tren de Renfe cubiertos (por defecto AVE, Avlo, Alvia, Euromed, Intercity) y un estado disponible/no disponible.
+- **FR-012a**: Los usuarios MUST poder ver y modificar la configuración del abono en una pantalla de ajustes de la web; el backend MUST validarla (precio > 0, al menos un tipo cubierto) y guardarla en la base de datos asociada al propietario, de forma que persista entre reinicios.
+- **FR-012b**: Cada búsqueda MUST incluir un interruptor "usar abono" (activado por defecto si el abono está disponible); desactivado, la búsqueda solo recomienda compras directas.
+- **FR-013**: Para cada tramo, el sistema MUST calcular la recomendación así: si el menor precio directo entre los candidatos es ≤ precio del abono, se recomienda ese tren con compra directa en su operador; si es > precio del abono y existe un candidato cubierto por el abono y el abono está disponible y "usar abono" está activado en la búsqueda, se recomienda usar el abono en el candidato cubierto con mejor hora; en otro caso, se recomienda el tren de menor precio directo.
 - **FR-014**: El precio efectivo de una recomendación MUST ser el precio directo si se compra directo, o el precio del abono si se usa el abono.
 - **FR-015**: A igual precio efectivo, MUST ganar la mejor hora: en la ida, la salida más temprana; en la vuelta, la salida más cercana a la banda 16:00–17:00 (distancia 0 dentro de la banda; si persiste el empate, la más temprana).
 - **FR-016**: La ida y la vuelta MUST optimizarse de forma independiente, permitiendo combinar operadores y formas de compra distintas.
@@ -134,12 +151,21 @@ Como viajero, si un operador no responde o falla, quiero ver los resultados de l
 - **FR-021**: Los precios MUST mostrarse en euros con dos decimales y calcularse sin errores de redondeo.
 - **FR-022**: El sistema MUST NOT mostrar precios u horarios que no provengan de los operadores; un formato no reconocido se trata como fallo del operador.
 
+**Acceso y seguridad**
+
+- **FR-023**: Toda la aplicación (web y API, salvo la pantalla de acceso) MUST requerir autenticación con una contraseña única de propietario; la contraseña MUST guardarse solo como hash robusto (p. ej. Argon2) y definirse fuera del repositorio (variable de entorno o asistente de primer arranque).
+- **FR-024**: Tras autenticarse, la sesión MUST mantenerse con una cookie `HttpOnly`, `Secure` y `SameSite=Strict`, con caducidad por inactividad (por defecto 7 días) y opción de cerrar sesión; las operaciones que modifican datos MUST estar protegidas frente a CSRF.
+- **FR-025**: El sistema MUST limitar los intentos de acceso fallidos (p. ej. 5 por minuto por IP, con bloqueo temporal) y el número de búsquedas por minuto, respondiendo con un error claro al superarse.
+- **FR-026**: El sistema MUST servirse por HTTPS (certificado configurable) y aplicar cabeceras de seguridad (CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'`); CORS MUST limitarse al origen de la propia web.
+- **FR-027**: El backend MUST validar todas las entradas (fechas, ciudades, configuración del abono) y MUST NOT incluir en logs ni en respuestas de error contraseñas, cookies de sesión, secretos ni trazas internas.
+- **FR-028**: Por defecto, el sistema MUST escuchar solo en la red local; exponerlo fuera (p. ej. vía VPN) MUST requerir una configuración explícita.
+
 ### Key Entities
 
-- **Búsqueda**: fecha de ida, fecha de vuelta (por defecto la misma), ciudad de origen, ciudad de destino.
 - **Franja horaria**: límites de salida de ida (≤ 09:00) y de vuelta (14:00–18:00), y banda preferida de vuelta (16:00–17:00).
 - **Tren (oferta)**: operador, tipo de tren, estaciones de origen y destino, fecha, hora de salida y llegada, duración, precio directo, disponibilidad.
-- **Abono**: precio fijo por trayecto, tipos de tren cubiertos, disponible sí/no.
+- **Abono**: propietario, precio fijo por trayecto, tipos de tren cubiertos, disponible sí/no. Persistido; uno por propietario.
+- **Búsqueda**: tipo (ida y vuelta / solo ida / solo vuelta), fecha de ida, fecha de vuelta (por defecto la misma), ciudad de origen, ciudad de destino, usar abono sí/no.
 - **Candidato**: tren dentro del tramo, con indicación de en franja/fuera de horario, cubierto por abono y precio efectivo.
 - **Recomendación**: candidato elegido para un tramo, forma de compra (directa en operador X / abono) y precio efectivo.
 - **Resultado**: recomendación y candidatos de ida y de vuelta, coste total, avisos (fuera de horario, operadores excluidos) y antigüedad de los datos.
@@ -153,10 +179,12 @@ Como viajero, si un operador no responde o falla, quiero ver los resultados de l
 - **SC-003**: El 100 % de los trenes fuera de franja que se muestran llevan aviso, y ninguno se muestra cuando hay opciones en franja.
 - **SC-004**: Cuando un operador falla, la búsqueda devuelve resultados de los demás en el 100 % de los casos, con aviso visible.
 - **SC-005**: El usuario decide qué comprar y dónde sin abrir las webs de los operadores salvo para la compra final.
+- **SC-006**: El 100 % de las peticiones a la API o a la web sin sesión válida son rechazadas o redirigidas a la pantalla de acceso, y tras 5 intentos fallidos en un minuto desde la misma IP se bloquean temporalmente los siguientes.
 
 ## Assumptions
 
-- Uso personal, un único usuario, sin autenticación.
+- Uso personal, un único usuario autenticado con contraseña única (sin registro ni cuentas); los datos persistidos (configuración del abono) se asocian a un propietario por defecto para permitir múltiples usuarios en el futuro.
+- Despliegue: un PC doméstico siempre encendido ejecuta frontend y backend, accesible desde la red local; el acceso externo vía VPN es una posible evolución posterior.
 - 1 pasajero adulto, sin descuentos; se toma el precio más bajo publicado para cada tren, sin extras.
 - Solo trenes directos de Renfe (tipos de alta velocidad y larga distancia vendidos en su web), Ouigo e Iryo.
 - El abono vale para cualquier tren cubierto con plazas a la venta; no se modela un cupo específico de plazas de abono.
